@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cart Kar - Watch Details</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container-fluid">
+        <!-- Logo -->
+        <a class="navbar-brand" href="index.html">
+          <img
+            src="images/navbar.svg"
+            alt="Cart Kar Logo"
+            width="110"
+            height="40"
+          />
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#watches">Watches</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact Us</a>
+            </li>
+          </ul>
+
+          <!-- Search icon + Cart icon -->
+          <div class="d-flex align-items-center gap-3">
+            <!-- Clicking this goes to search.html -->
+            <a
+              href="search.html"
+              class="text-white text-decoration-none"
+              aria-label="Search"
+            >
+              <i class="bi bi-search fs-5"></i>
+            </a>
+
+            <!-- Clicking this goes to cart.html -->
+            <a
+              href="cart.html"
+              class="text-white text-decoration-none position-relative"
+              aria-label="Cart"
+            >
+              <i class="bi bi-cart3 fs-5"></i>
+              <!-- This number is updated by app.js -->
+              <span
+                id="cart-count"
+                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark"
+                style="font-size: 0.6rem"
+                >0</span
+              >
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container my-5 py-3">
+      <!-- This message shows if the product id in the URL is wrong -->
+      <div id="not-found" style="display: none">
+        <h2 class="text-muted">Watch not found</h2>
+        <p class="text-secondary">This product doesn't exist or was removed.</p>
+        <a href="index.html#watches" class="btn btn-dark mt-2"
+          >← Back to Watches</a
+        >
+      </div>
+
+      <!-- This section is filled in by product.js -->
+      <div id="product-content">
+        <div class="row g-5 align-items-start">
+          <!-- LEFT: Product Image -->
+          <div class="col-md-6 text-center">
+            <div class="product-img-wrapper">
+              <img id="prod-img" src="" alt="" />
+            </div>
+          </div>
+
+          <!-- RIGHT: Product Details -->
+          <div class="col-md-6">
+            <!-- Breadcrumb navigation -->
+            <nav aria-label="breadcrumb" class="mb-3">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                  <a href="index.html" class="text-decoration-none text-muted"
+                    >Home</a
+                  >
+                </li>
+                <li class="breadcrumb-item">
+                  <a
+                    href="index.html#watches"
+                    class="text-decoration-none text-muted"
+                    >Watches</a
+                  >
+                </li>
+                <li
+                  class="breadcrumb-item active text-dark fw-semibold"
+                  id="prod-breadcrumb"
+                  aria-current="page"
+                ></li>
+              </ol>
+            </nav>
+
+            <!-- Product name and tagline (filled by product.js) -->
+            <h1 class="fw-bold text-dark mb-1" id="prod-name"></h1>
+            <p class="text-muted fs-5 mb-3" id="prod-tagline"></p>
+
+            <!-- Price and stock -->
+            <div
+              class="border-top border-bottom py-3 mb-4 d-flex align-items-center gap-3"
+            >
+              <span class="price-badge" id="prod-price"></span>
+              <span class="stock-badge">In Stock</span>
+            </div>
+
+            <!-- Features list (filled by product.js) -->
+            <ul class="list-unstyled product-meta mb-4" id="prod-features"></ul>
+
+            <p class="text-secondary mb-4">
+              Every timepiece from Cart Kar goes through strict inspection
+              procedures to ensure maximum water resistance, shock protection,
+              and high chronological accuracy before delivery.
+            </p>
+
+            <!-- Buttons -->
+            <div class="d-flex gap-3 flex-wrap">
+              <!-- Add to Cart button — calls addToCart() from app.js -->
+              <!-- product.id, product.name, product.price come from product.js -->
+              <button
+                class="btn btn-dark"
+                onclick="
+                  addToCart(
+                    product.id,
+                    product.name,
+                    product.price,
+                    product.img,
+                  )
+                "
+              >
+                Add to Cart
+              </button>
+
+              <a
+                href="index.html#watches"
+                class="btn btn-outline-secondary px-2"
+              >
+                ← Back to Watches
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="bd-footer py-4 py-md-5 mt-5 bg-dark text-white-50">
+      <div class="container py-4 py-md-5 px-4 px-md-3">
+        <div class="row">
+          <!-- Brand -->
+          <div class="col-lg-3 mb-3">
+            <a
+              class="d-inline-flex align-items-center mb-2 text-white text-decoration-none"
+              href="index.html"
+            >
+              <img
+                src="images/navbar.svg"
+                alt="Cart Kar Logo"
+                height="32"
+                class="d-block"
+              />
+            </a>
+            <ul class="list-unstyled small mt-2">
+              <li class="mb-2">
+                Designed and Engineered to bring high-precision style and
+                durability straight to your wrist.
+              </li>
+              <li class="mb-2">
+                Code licensed
+                <a
+                  href="LICENSE"
+                  target="_blank"
+                  rel="license noopener"
+                  class="text-white"
+                  >MIT</a
+                >.
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-lg-2 offset-lg-1 mb-3">
+            <h5 class="text-white">Shop Kar</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <a href="index.html" class="text-decoration-none text-white-50"
+                  >Home</a
+                >
+              </li>
+              <li class="mb-2">
+                <a
+                  href="index.html#watches"
+                  class="text-decoration-none text-white-50"
+                  >Watches</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-lg-2 mb-3">
+            <h5 class="text-white">Customer Care</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <a
+                  href="contact.html"
+                  class="text-decoration-none text-white-50"
+                  >Contact Us</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-lg-2 mb-3">
+            <h5 class="text-white">Our Story</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <a href="about.html" class="text-decoration-none text-white-50"
+                  >About Us</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <footer class="container mt-5 mb-3 text-center">
+      <p>
+        &copy; 2026 Cart Kar, Inc. &middot; <a href="#">Privacy</a> &middot;
+        <a href="#">Terms</a>
+      </p>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- app.js must come FIRST because product.js uses addToCart() from it -->
+    <script src="js/app.js"></script>
+
+    <!-- product.js runs after — it reads the URL and fills in the watch details -->
+    <script src="js/product.js"></script>
+    
+  </body>
+</html>

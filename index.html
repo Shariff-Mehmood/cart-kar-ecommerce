@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cart Kar</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">
+          <img
+            src="images/navbar.svg"
+            alt="Cart Kar Logo"
+            width="110"
+            height="40"
+          />
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="index.html"
+                >Home</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#watches">Watches</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact Us</a>
+            </li>
+          </ul>
+
+          <!-- Search icon + Cart icon on the right side of navbar -->
+          <div class="d-flex align-items-center gap-3">
+            <!-- Search icon — clicking this goes to search.html -->
+            <a
+              href="search.html"
+              class="text-white text-decoration-none"
+              aria-label="Search"
+            >
+              <i class="bi bi-search fs-5"></i>
+            </a>
+
+            <!-- Cart icon — clicking this goes to cart.html -->
+            <!-- The badge shows how many items are in the cart -->
+            <a
+              href="cart.html"
+              class="text-white text-decoration-none position-relative"
+              aria-label="Cart"
+            >
+              <i class="bi bi-cart3 fs-5"></i>
+              <!-- This badge number is updated by JavaScript -->
+              <span
+                id="cart-count"
+                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark"
+                style="font-size: 0.6rem"
+                >0</span
+              >
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div
+      id="carouselExampleSlidesOnly"
+      class="carousel slide"
+      data-bs-ride="carousel"
+    >
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img
+            src="images/img.jpg"
+            class="d-block w-100 carousel-img"
+            alt="Sveston Elite Watch"
+          />
+          <div
+            class="carousel-caption d-flex flex-column align-items-start justify-content-center h-100 text-dark"
+          >
+            <h5 class="hero-title text-warning">Welcome to Cart Kar</h5>
+            <p class="hero-text">Discover Premium Watches</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container mt-5" id="watches">
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+        <!-- Watch Card 1 -->
+        <div class="col">
+          <div class="card h-100">
+            <a href="product.html?id=1">
+              <img
+                src="images/card1.jpg"
+                class="card-img-top card-img"
+                alt="Chrono Stealth"
+              />
+            </a>
+            <div class="card-body text-center">
+              <h5 class="card-title">Chrono Stealth</h5>
+              <p class="card-text">Premium Grade Titanium Case</p>
+              <div
+                class="d-flex justify-content-between align-items-center mt-3 px-3"
+              >
+                <span class="fw-bold text-dark fs-5">Rs 3,500</span>
+                <a href="product.html?id=1" class="btn btn-dark">Buy Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Watch Card 2 -->
+        <div class="col">
+          <div class="card h-100">
+            <a href="product.html?id=2">
+              <img
+                src="images/card2.jpg"
+                class="card-img-top card-img"
+                alt="Ocean Mariner"
+              />
+            </a>
+            <div class="card-body text-center">
+              <h5 class="card-title">Ocean Mariner</h5>
+              <p class="card-text">Waterproof Stainless Steel Body</p>
+              <div
+                class="d-flex justify-content-between align-items-center mt-3 px-3"
+              >
+                <span class="fw-bold text-dark fs-5">Rs 3,200</span>
+                <a href="product.html?id=2" class="btn btn-dark">Buy Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Watch Card 3 -->
+        <div class="col">
+          <div class="card h-100">
+            <a href="product.html?id=3">
+              <img
+                src="images/card3.jpg"
+                class="card-img-top card-img"
+                alt="Aura Minimalist"
+              />
+            </a>
+            <div class="card-body text-center">
+              <h5 class="card-title">Aura Minimalist</h5>
+              <p class="card-text">Genuine Italian Leather Strap.</p>
+              <div
+                class="d-flex justify-content-between align-items-center mt-3 px-3"
+              >
+                <span class="fw-bold text-dark fs-5">Rs 4,999</span>
+                <a href="product.html?id=3" class="btn btn-dark">Buy Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Watch Card 4 -->
+        <div class="col">
+          <div class="card h-100">
+            <a href="product.html?id=4">
+              <img
+                src="images/card4.jpg"
+                class="card-img-top card-img"
+                alt="Apex Sport"
+              />
+            </a>
+            <div class="card-body text-center">
+              <h5 class="card-title">Apex Sport</h5>
+              <p class="card-text">Shock-Resistant Carbon Fiber Frame</p>
+              <div
+                class="d-flex justify-content-between align-items-center mt-3 px-3"
+              >
+                <span class="fw-bold text-dark fs-5">Rs 4,500</span>
+                <a href="product.html?id=4" class="btn btn-dark">Buy Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Watch Card 5 -->
+        <div class="col">
+          <div class="card h-100">
+            <a href="product.html?id=5">
+              <img
+                src="images/card5.jpg"
+                class="card-img-top card-img"
+                alt="Heritage Classic"
+              />
+            </a>
+            <div class="card-body text-center">
+              <h5 class="card-title">Heritage Classic</h5>
+              <p class="card-text">Handcrafted Dial with leather strap</p>
+              <div
+                class="d-flex justify-content-between align-items-center mt-3 px-3"
+              >
+                <span class="fw-bold text-dark fs-5">Rs 2,999</span>
+                <a href="product.html?id=5" class="btn btn-dark">Buy Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Watch Card 6 -->
+        <div class="col">
+          <div class="card h-100">
+            <a href="product.html?id=6">
+              <img
+                src="images/card6.jpg"
+                class="card-img-top card-img"
+                alt="Neo Smart"
+              />
+            </a>
+            <div class="card-body text-center">
+              <h5 class="card-title">Neo Smart</h5>
+              <p class="card-text">Aerospace-Grade Aluminum Shell</p>
+              <div
+                class="d-flex justify-content-between align-items-center mt-3 px-3"
+              >
+                <span class="fw-bold text-dark fs-5">Rs 3,999</span>
+                <a href="product.html?id=6" class="btn btn-dark">Buy Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="shopify-section index-section my-5 mx-5"
+      id="shopify-section-template--17602774073429__reels_93Jx7G"
+    >
+      <style>
+        .reels-scroll-wrapper {
+          display: flex;
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          scroll-behavior: smooth;
+          gap: 15px;
+        }
+
+        .reels-scroll-wrapper::-webkit-scrollbar {
+          height: 6px;
+        }
+
+        .reels-scroll-wrapper::-webkit-scrollbar-thumb {
+          background: #ccc;
+          border-radius: 10px;
+        }
+
+        .reels-scroll-wrapper::-webkit-scrollbar-track {
+          background: transparent;
+        }
+
+        .grid__item {
+          min-width: 280px;
+          flex: 0 0 auto;
+        }
+
+        .page-width--flush-small {
+          padding: 0px;
+          max-width: 1600px;
+          position: relative;
+        }
+
+        a.btn.btn--primary {
+          width: 100%;
+          border-radius: 0px;
+          border-bottom-right-radius: 10px;
+          border-bottom-left-radius: 10px;
+        }
+
+        h2.section-header__title {
+          font-size: 25px;
+          line-height: 35px;
+          font-weight: 700;
+          letter-spacing: 1px;
+        }
+
+        .reels_max_width {
+          max-width: 100%;
+          margin: 0 auto;
+        }
+
+        /* Watch card */
+        .reels-main {
+          border-radius: 30px;
+          overflow: hidden;
+        }
+
+        /* Image box */
+        .video-wrapper {
+          background: #fff;
+          border: 2px solid #e5e5e5;
+          border-radius: 30px 30px 0 0;
+        }
+
+        /* Watch image */
+        .reels-main img {
+          width: 100%;
+          height: 450px;
+          object-fit: contain;
+          padding: 35px;
+          background: #fff;
+          display: block;
+          border-radius: 30px 30px 0 0;
+        }
+
+        /* Mobile adjustment */
+        @media screen and (max-width: 767px) {
+          .reels-main img {
+            height: 350px;
+            padding: 25px;
+          }
+        }
+
+        .reels-main h3 {
+          padding: 5px 0px;
+          color: #fff;
+          font-weight: bold;
+          margin: 0;
+        }
+
+        .price__main .compare__price {
+          text-decoration: line-through;
+          margin-right: 5px;
+          color: #fff;
+        }
+
+        .price__main .original__price {
+          color: #fff;
+          font-weight: bold;
+        }
+
+        .arrow-btn {
+          position: absolute;
+          top: 50%;
+          transform: translateY(-50%);
+          background: rgba(0, 0, 0, 0.4);
+          color: #fff;
+          border: none;
+          font-size: 20px;
+          padding: 6px 10px;
+          border-radius: 6px;
+          cursor: pointer;
+          z-index: 10;
+        }
+
+        .arrow-left {
+          left: -5px;
+        }
+
+        .arrow-right {
+          right: -5px;
+        }
+
+        @media screen and (max-width: 767px) {
+          .arrow-btn {
+            display: none;
+          }
+        }
+      </style>
+      <div class="page-width page-width--flush-small">
+        <div class="section-header">
+          <h2 class="section-header__title">Watch &amp; Shop</h2>
+        </div>
+        <div class="grid-overflow-wrapper" style="position: relative">
+          <div
+            class="reels-scroll-wrapper reels_max_width"
+            data-aos="overflow__animation"
+          >
+            <div
+              class="grid__item small--one-half medium-up--one-fifth aos-init aos-animate"
+            >
+              <div class="reels-main">
+                <div class="video-wrapper">
+                  <div
+                    style="
+                      position: relative;
+                      width: 100%;
+                      padding-bottom: 177.78%;
+                      height: 0;
+                      overflow: hidden;
+                    "
+                  >
+                    <img
+                      src="images/c1.jpg"
+                      alt="Watch image"
+                      style="
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                      "
+                    />
+                  </div>
+                </div>
+                <!-- Button Section -->
+                <div class="new-bht-class">
+                  <div class="content">
+                    <div class="text-center">
+                      <a
+                        class="btn btn--primary"
+                        href="https://en-pk.svestonwatches.com/collections/mens-leather-watches"
+                      >
+                        Shop Quartz
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="grid__item small--one-half medium-up--one-fifth aos-init aos-animate"
+            >
+              <div class="reels-main">
+                <div class="video-wrapper">
+                  <div
+                    style="
+                      position: relative;
+                      width: 100%;
+                      padding-bottom: 177.78%;
+                      height: 0;
+                      overflow: hidden;
+                    "
+                  >
+                    <img
+                      src="images/c2.jpg"
+                      alt="Watch image"
+                      style="
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                      "
+                    />
+                  </div>
+                </div>
+                <!-- Button Section -->
+                <div class="new-bht-class">
+                  <div class="content">
+                    <div class="text-center">
+                      <a
+                        class="btn btn--primary"
+                        href="https://en-pk.svestonwatches.com/collections/sports-watches-for-men"
+                      >
+                        Classic Quartz
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="grid__item small--one-half medium-up--one-fifth aos-init aos-animate"
+            >
+              <div class="reels-main">
+                <div class="video-wrapper">
+                  <div
+                    style="
+                      position: relative;
+                      width: 100%;
+                      padding-bottom: 177.78%;
+                      height: 0;
+                      overflow: hidden;
+                    "
+                  >
+                    <img
+                      src="images/c3.jpg"
+                      alt="Watch image"
+                      style="
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                      "
+                    />
+                  </div>
+                </div>
+                <!-- Button Section -->
+                <div class="new-bht-class">
+                  <div class="content">
+                    <div class="text-center">
+                      <a
+                        class="btn btn--primary"
+                        href="https://en-pk.svestonwatches.com/collections/sports-watches-for-men"
+                      >
+                        Shop Quartz
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="grid__item small--one-half medium-up--one-fifth aos-init aos-animate"
+            >
+              <div class="reels-main">
+                <div class="video-wrapper">
+                  <div
+                    style="
+                      position: relative;
+                      width: 100%;
+                      padding-bottom: 177.78%;
+                      height: 0;
+                      overflow: hidden;
+                    "
+                  >
+                    <img
+                      src="images/c4.jpg"
+                      alt="Watch image"
+                      style="
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                      "
+                    />
+                  </div>
+                </div>
+                <!-- Button Section -->
+                <div class="new-bht-class">
+                  <div class="content">
+                    <div class="text-center">
+                      <a
+                        class="btn btn--primary"
+                        href="https://en-pk.svestonwatches.com/collections/sports-watches-for-men"
+                      >
+                        Elite Quartz
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="grid__item small--one-half medium-up--one-fifth aos-init aos-animate"
+            >
+              <div class="reels-main">
+                <div class="video-wrapper">
+                  <div
+                    style="
+                      position: relative;
+                      width: 100%;
+                      padding-bottom: 177.78%;
+                      height: 0;
+                      overflow: hidden;
+                    "
+                  >
+                    <img
+                      src="images/c5.jpg"
+                      alt="Watch image"
+                      style="
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                      "
+                    />
+                  </div>
+                </div>
+                <!-- Button Section -->
+                <div class="new-bht-class">
+                  <div class="content">
+                    <div class="text-center">
+                      <a
+                        class="btn btn--primary"
+                        href="https://en-pk.svestonwatches.com/collections/sports-watches-for-men"
+                      >
+                        Shop Quartz
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Digital Watch -->
+            <div
+              class="grid__item small--one-half medium-up--one-fifth aos-init aos-animate"
+            >
+              <div class="reels-main">
+                <div class="video-wrapper">
+                  <div
+                    style="
+                      position: relative;
+                      width: 100%;
+                      padding-bottom: 177.78%;
+                      height: 0;
+                      overflow: hidden;
+                    "
+                  >
+                    <img
+                      src="images/c6.jpg"
+                      alt="Digital Watch"
+                      style="
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        object-fit: contain;
+                        background: #fff;
+                      "
+                    />
+                  </div>
+                </div>
+
+                <div class="new-bht-class">
+                  <div class="content">
+                    <div class="text-center">
+                      <a class="btn btn--primary" href="#"> Digital Watch </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fashion Quartz -->
+            <div
+              class="grid__item small--one-half medium-up--one-fifth aos-init aos-animate"
+            >
+              <div class="reels-main">
+                <div class="video-wrapper">
+                  <div
+                    style="
+                      position: relative;
+                      width: 100%;
+                      padding-bottom: 177.78%;
+                      height: 0;
+                      overflow: hidden;
+                    "
+                  >
+                    <img
+                      src="images/c7.jpg"
+                      alt="Fashion Quartz"
+                      style="
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        object-fit: contain;
+                        background: #fff;
+                      "
+                    />
+                  </div>
+                </div>
+
+                <div class="new-bht-class">
+                  <div class="content">
+                    <div class="text-center">
+                      <a class="btn btn--primary" href="#"> Fashion Quartz </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <script data-src="" type="text/lazyload">
+        document.addEventListener('DOMContentLoaded', function () {
+          const slider = document.querySelector('.reels-scroll-wrapper');
+          const leftArrow = document.getElementById('scrollLeft');
+          const rightArrow = document.getElementById('scrollRight');
+
+          leftArrow.addEventListener('click', () => {
+            slider.scrollBy({ left: -300, behavior: 'smooth' });
+          });
+
+          rightArrow.addEventListener('click', () => {
+            slider.scrollBy({ left: 300, behavior: 'smooth' });
+          });
+
+          // Optional: Drag scrolling with mouse
+          let isDown = false;
+          let startX;
+          let scrollLeft;
+
+          slider.addEventListener('mousedown', (e) => {
+            isDown = true;
+            startX = e.pageX - slider.offsetLeft;
+            scrollLeft = slider.scrollLeft;
+          });
+
+          slider.addEventListener('mouseleave', () => {
+            isDown = false;
+          });
+
+          slider.addEventListener('mouseup', () => {
+            isDown = false;
+          });
+
+          slider.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - slider.offsetLeft;
+            const walk = (x - startX) * 2;
+            slider.scrollLeft = scrollLeft - walk;
+          });
+        });
+      </script>
+    </div>
+
+    <footer class="bd-footer py-4 py-md-5 mt-5 bg-dark text-white-50">
+      <div class="container py-4 py-md-5 px-4 px-md-3">
+        <div class="row">
+          <div class="col-lg-3 mb-3">
+            <a
+              class="d-inline-flex align-items-center mb-2 text-white text-decoration-none"
+              href="index.html"
+              aria-label="Cart Kar"
+            >
+              <img
+                src="images/navbar.svg"
+                alt="Cart Kar Logo"
+                height="32"
+                class="d-block"
+              />
+            </a>
+            <ul class="list-unstyled small mt-2">
+              <li class="mb-2">
+                Designed and Engineered to bring high-precision style and
+                durability straight to your wrist.
+              </li>
+              <li class="mb-2">
+                Code licensed
+                <a
+                  href="LICENSE"
+                  target="_blank"
+                  rel="license noopener"
+                  class="text-white"
+                  >MIT</a
+                >.
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-lg-2 offset-lg-1 mb-3">
+            <h5 class="text-white">Shop Kar</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <a href="index.html" class="text-decoration-none text-white-50"
+                  >Home</a
+                >
+              </li>
+              <li class="mb-2">
+                <a
+                  href="index.html#watches"
+                  class="text-decoration-none text-white-50"
+                  >Watches</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-lg-2 mb-3">
+            <h5 class="text-white">Customer Care</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <a
+                  href="contact.html"
+                  class="text-decoration-none text-white-50"
+                  >Contact Us</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-lg-2 mb-3">
+            <h5 class="text-white">Our Story</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <a href="about.html" class="text-decoration-none text-white-50"
+                  >About Us</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <footer class="container mt-5 mb-3 text-center">
+      <p>
+        &copy; 2026 Cart Kar, Inc. &middot; <a href="#">Privacy</a> &middot;
+        <a href="#">Terms</a>
+      </p>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
