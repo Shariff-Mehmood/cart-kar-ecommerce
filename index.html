@@ -1,109 +1,83 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cart Kar</title>
-    <link rel="stylesheet" href="css/styles.css" />
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
-      crossorigin="anonymous"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-    />
-  </head>
 
-  <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-      <div class="container-fluid">
-        <a class="navbar-brand" href="index.html">
-          <img
-            src="images/navbar.svg"
-            alt="Cart Kar Logo"
-            width="110"
-            height="40"
-          />
-        </a>
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarSupportedContent"
-          aria-controls="navbarSupportedContent"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-            <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="index.html"
-                >Home</a
-              >
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#watches">Watches</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="about.html">About</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="contact.html">Contact Us</a>
-            </li>
-          </ul>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cart Kar</title>
+  <link rel="icon" type="image/svg" href="images/fav.svg">
+  <link rel="stylesheet" href="css/styles.css?v=4" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet" />
+</head>
 
-          <!-- Search icon + Cart icon on the right side of navbar -->
-          <div class="d-flex align-items-center gap-3">
-            <!-- Search icon — clicking this goes to search.html -->
-            <a
-              href="search.html"
-              class="text-white text-decoration-none"
-              aria-label="Search"
-            >
-              <i class="bi bi-search fs-5"></i>
-            </a>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">
+        <img src="images/navbar.svg" alt="Cart Kar Logo" width="160" height="40" />
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#watches">Watches</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact Us</a>
+          </li>
+        </ul>
 
-            <!-- Cart icon — clicking this goes to cart.html -->
-            <!-- The badge shows how many items are in the cart -->
-            <a
-              href="cart.html"
-              class="text-white text-decoration-none position-relative"
-              aria-label="Cart"
-            >
-              <i class="bi bi-cart3 fs-5"></i>
-              <!-- This badge number is updated by JavaScript -->
-              <span
-                id="cart-count"
-                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark"
-                style="font-size: 0.6rem"
-                >0</span
-              >
-            </a>
-          </div>
+        <!-- Search icon + Cart icon on the right side of navbar -->
+        <div class="d-flex align-items-center gap-3">
+          <!-- Search icon — clicking this goes to search.html -->
+          <a href="search.html" class="text-white text-decoration-none" aria-label="Search">
+            <i class="bi bi-search fs-5"></i>
+          </a>
+
+          <!-- Cart icon — clicking this goes to cart.html -->
+          <!-- The badge shows how many items are in the cart -->
+          <a href="cart.html" class="text-white text-decoration-none position-relative" aria-label="Cart">
+            <i class="bi bi-cart3 fs-5"></i>
+            <!-- This badge number is updated by JavaScript -->
+            <span id="cart-count"
+              class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark"
+              style="font-size: 0.6rem">0</span>
+          </a>
         </div>
       </div>
-    </nav>
+    </div>
+  </nav>
 
-    <div
-      id="carouselExampleSlidesOnly"
-      class="carousel slide"
-      data-bs-ride="carousel"
-    >
+  <!-- Force mobile fix -->
+  <!-- <style>
+  @media screen and (max-width: 767px) {
+    .carousel-caption {
+      display: none !important;
+      visibility: hidden !important;
+    }
+  }
+</style> -->
+
+  <div id="carouselExampleSlidesOnly" ...>
+
+    <div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel">
       <div class="carousel-inner">
         <div class="carousel-item active">
-          <img
-            src="images/img.jpg"
-            class="d-block w-100 carousel-img"
-            alt="Sveston Elite Watch"
-          />
-          <div
-            class="carousel-caption d-flex flex-column align-items-start justify-content-center h-100 text-dark"
-          >
+          <img src="images/img.jpg" class="d-block w-100 carousel-img" alt="Sveston Elite Watch" />
+          <div id="hero-caption"
+            class="carousel-caption d-flex flex-column align-items-start justify-content-center h-100 text-dark">
             <h5 class="hero-title text-warning">Welcome to Cart Kar</h5>
             <p class="hero-text">Discover Premium Watches</p>
           </div>
@@ -112,151 +86,19 @@
     </div>
 
     <div class="container mt-5" id="watches">
-      <div class="row row-cols-1 row-cols-md-3 g-4">
-        <!-- Watch Card 1 -->
-        <div class="col">
-          <div class="card h-100">
-            <a href="product.html?id=1">
-              <img
-                src="images/card1.jpg"
-                class="card-img-top card-img"
-                alt="Chrono Stealth"
-              />
-            </a>
-            <div class="card-body text-center">
-              <h5 class="card-title">Chrono Stealth</h5>
-              <p class="card-text">Premium Grade Titanium Case</p>
-              <div
-                class="d-flex justify-content-between align-items-center mt-3 px-3"
-              >
-                <span class="fw-bold text-dark fs-5">Rs 3,500</span>
-                <a href="product.html?id=1" class="btn btn-dark">Buy Now</a>
-              </div>
-            </div>
-          </div>
-        </div>
 
-        <!-- Watch Card 2 -->
-        <div class="col">
-          <div class="card h-100">
-            <a href="product.html?id=2">
-              <img
-                src="images/card2.jpg"
-                class="card-img-top card-img"
-                alt="Ocean Mariner"
-              />
-            </a>
-            <div class="card-body text-center">
-              <h5 class="card-title">Ocean Mariner</h5>
-              <p class="card-text">Waterproof Stainless Steel Body</p>
-              <div
-                class="d-flex justify-content-between align-items-center mt-3 px-3"
-              >
-                <span class="fw-bold text-dark fs-5">Rs 3,200</span>
-                <a href="product.html?id=2" class="btn btn-dark">Buy Now</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Watch Card 3 -->
-        <div class="col">
-          <div class="card h-100">
-            <a href="product.html?id=3">
-              <img
-                src="images/card3.jpg"
-                class="card-img-top card-img"
-                alt="Aura Minimalist"
-              />
-            </a>
-            <div class="card-body text-center">
-              <h5 class="card-title">Aura Minimalist</h5>
-              <p class="card-text">Genuine Italian Leather Strap.</p>
-              <div
-                class="d-flex justify-content-between align-items-center mt-3 px-3"
-              >
-                <span class="fw-bold text-dark fs-5">Rs 4,999</span>
-                <a href="product.html?id=3" class="btn btn-dark">Buy Now</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Watch Card 4 -->
-        <div class="col">
-          <div class="card h-100">
-            <a href="product.html?id=4">
-              <img
-                src="images/card4.jpg"
-                class="card-img-top card-img"
-                alt="Apex Sport"
-              />
-            </a>
-            <div class="card-body text-center">
-              <h5 class="card-title">Apex Sport</h5>
-              <p class="card-text">Shock-Resistant Carbon Fiber Frame</p>
-              <div
-                class="d-flex justify-content-between align-items-center mt-3 px-3"
-              >
-                <span class="fw-bold text-dark fs-5">Rs 4,500</span>
-                <a href="product.html?id=4" class="btn btn-dark">Buy Now</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Watch Card 5 -->
-        <div class="col">
-          <div class="card h-100">
-            <a href="product.html?id=5">
-              <img
-                src="images/card5.jpg"
-                class="card-img-top card-img"
-                alt="Heritage Classic"
-              />
-            </a>
-            <div class="card-body text-center">
-              <h5 class="card-title">Heritage Classic</h5>
-              <p class="card-text">Handcrafted Dial with leather strap</p>
-              <div
-                class="d-flex justify-content-between align-items-center mt-3 px-3"
-              >
-                <span class="fw-bold text-dark fs-5">Rs 2,999</span>
-                <a href="product.html?id=5" class="btn btn-dark">Buy Now</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Watch Card 6 -->
-        <div class="col">
-          <div class="card h-100">
-            <a href="product.html?id=6">
-              <img
-                src="images/card6.jpg"
-                class="card-img-top card-img"
-                alt="Neo Smart"
-              />
-            </a>
-            <div class="card-body text-center">
-              <h5 class="card-title">Neo Smart</h5>
-              <p class="card-text">Aerospace-Grade Aluminum Shell</p>
-              <div
-                class="d-flex justify-content-between align-items-center mt-3 px-3"
-              >
-                <span class="fw-bold text-dark fs-5">Rs 3,999</span>
-                <a href="product.html?id=6" class="btn btn-dark">Buy Now</a>
-              </div>
-            </div>
-          </div>
-        </div>
+      <!-- This message shows while watches are loading -->
+      <div id="loading-watches" class="text-center py-5">
+        <p class="text-muted">Loading watches...</p>
       </div>
+
+      <!-- Empty box — JavaScript will fill this with watches from MongoDB -->
+      <div class="row row-cols-1 row-cols-md-3 g-4" id="watches-container">
+      </div>
+
     </div>
 
-    <div
-      class="shopify-section index-section my-5 mx-5"
-      id="shopify-section-template--17602774073429__reels_93Jx7G"
-    >
+    <div class="shopify-section index-section my-5 mx-5" id="shopify-section-template--17602774073429__reels_93Jx7G">
       <style>
         .reels-scroll-wrapper {
           display: flex;
@@ -298,10 +140,14 @@
         }
 
         h2.section-header__title {
-          font-size: 25px;
+          text-align: center;
+          font-size: 35px;
           line-height: 35px;
           font-weight: 700;
           letter-spacing: 1px;
+
+          margin-bottom: 25px;
+          font-family: "Courier", monospace;
         }
 
         .reels_max_width {
@@ -392,46 +238,33 @@
           <h2 class="section-header__title">Watch &amp; Shop</h2>
         </div>
         <div class="grid-overflow-wrapper" style="position: relative">
-          <div
-            class="reels-scroll-wrapper reels_max_width"
-            data-aos="overflow__animation"
-          >
-            <div
-              class="grid__item small--one-half medium-up--one-fifth aos-init aos-animate"
-            >
+          <div class="reels-scroll-wrapper reels_max_width" data-aos="overflow__animation">
+            <div class="grid__item small--one-half medium-up--one-fifth aos-init aos-animate">
               <div class="reels-main">
                 <div class="video-wrapper">
-                  <div
-                    style="
+                  <div style="
                       position: relative;
                       width: 100%;
                       padding-bottom: 177.78%;
                       height: 0;
                       overflow: hidden;
-                    "
-                  >
-                    <img
-                      src="images/c1.jpg"
-                      alt="Watch image"
-                      style="
+                    ">
+                    <img src="images/c1.jpg" alt="Watch image" loading="lazy" style="
                         position: absolute;
                         top: 0;
                         left: 0;
                         width: 100%;
                         height: 100%;
                         object-fit: cover;
-                      "
-                    />
+                      " />
                   </div>
                 </div>
                 <!-- Button Section -->
                 <div class="new-bht-class">
                   <div class="content">
                     <div class="text-center">
-                      <a
-                        class="btn btn--primary"
-                        href="https://en-pk.svestonwatches.com/collections/mens-leather-watches"
-                      >
+                      <a class="btn btn--primary"
+                        href="https://en-pk.svestonwatches.com/collections/mens-leather-watches">
                         Shop Quartz
                       </a>
                     </div>
@@ -440,42 +273,32 @@
               </div>
             </div>
 
-            <div
-              class="grid__item small--one-half medium-up--one-fifth aos-init aos-animate"
-            >
+            <div class="grid__item small--one-half medium-up--one-fifth aos-init aos-animate">
               <div class="reels-main">
                 <div class="video-wrapper">
-                  <div
-                    style="
+                  <div style="
                       position: relative;
                       width: 100%;
                       padding-bottom: 177.78%;
                       height: 0;
                       overflow: hidden;
-                    "
-                  >
-                    <img
-                      src="images/c2.jpg"
-                      alt="Watch image"
-                      style="
+                    ">
+                    <img src="images/c2.jpg" alt="Watch image" loading="lazy" style="
                         position: absolute;
                         top: 0;
                         left: 0;
                         width: 100%;
                         height: 100%;
                         object-fit: cover;
-                      "
-                    />
+                      " />
                   </div>
                 </div>
                 <!-- Button Section -->
                 <div class="new-bht-class">
                   <div class="content">
                     <div class="text-center">
-                      <a
-                        class="btn btn--primary"
-                        href="https://en-pk.svestonwatches.com/collections/sports-watches-for-men"
-                      >
+                      <a class="btn btn--primary"
+                        href="https://en-pk.svestonwatches.com/collections/sports-watches-for-men">
                         Classic Quartz
                       </a>
                     </div>
@@ -483,42 +306,32 @@
                 </div>
               </div>
             </div>
-            <div
-              class="grid__item small--one-half medium-up--one-fifth aos-init aos-animate"
-            >
+            <div class="grid__item small--one-half medium-up--one-fifth aos-init aos-animate">
               <div class="reels-main">
                 <div class="video-wrapper">
-                  <div
-                    style="
+                  <div style="
                       position: relative;
                       width: 100%;
                       padding-bottom: 177.78%;
                       height: 0;
                       overflow: hidden;
-                    "
-                  >
-                    <img
-                      src="images/c3.jpg"
-                      alt="Watch image"
-                      style="
+                    ">
+                    <img src="images/c3.jpg" alt="Watch image" loading="lazy" style="
                         position: absolute;
                         top: 0;
                         left: 0;
                         width: 100%;
                         height: 100%;
                         object-fit: cover;
-                      "
-                    />
+                      " />
                   </div>
                 </div>
                 <!-- Button Section -->
                 <div class="new-bht-class">
                   <div class="content">
                     <div class="text-center">
-                      <a
-                        class="btn btn--primary"
-                        href="https://en-pk.svestonwatches.com/collections/sports-watches-for-men"
-                      >
+                      <a class="btn btn--primary"
+                        href="https://en-pk.svestonwatches.com/collections/sports-watches-for-men">
                         Shop Quartz
                       </a>
                     </div>
@@ -526,42 +339,32 @@
                 </div>
               </div>
             </div>
-            <div
-              class="grid__item small--one-half medium-up--one-fifth aos-init aos-animate"
-            >
+            <div class="grid__item small--one-half medium-up--one-fifth aos-init aos-animate">
               <div class="reels-main">
                 <div class="video-wrapper">
-                  <div
-                    style="
+                  <div style="
                       position: relative;
                       width: 100%;
                       padding-bottom: 177.78%;
                       height: 0;
                       overflow: hidden;
-                    "
-                  >
-                    <img
-                      src="images/c4.jpg"
-                      alt="Watch image"
-                      style="
+                    ">
+                    <img src="images/c4.jpg" alt="Watch image" loading="lazy" style="
                         position: absolute;
                         top: 0;
                         left: 0;
                         width: 100%;
                         height: 100%;
                         object-fit: cover;
-                      "
-                    />
+                      " />
                   </div>
                 </div>
                 <!-- Button Section -->
                 <div class="new-bht-class">
                   <div class="content">
                     <div class="text-center">
-                      <a
-                        class="btn btn--primary"
-                        href="https://en-pk.svestonwatches.com/collections/sports-watches-for-men"
-                      >
+                      <a class="btn btn--primary"
+                        href="https://en-pk.svestonwatches.com/collections/sports-watches-for-men">
                         Elite Quartz
                       </a>
                     </div>
@@ -570,42 +373,32 @@
               </div>
             </div>
 
-            <div
-              class="grid__item small--one-half medium-up--one-fifth aos-init aos-animate"
-            >
+            <div class="grid__item small--one-half medium-up--one-fifth aos-init aos-animate">
               <div class="reels-main">
                 <div class="video-wrapper">
-                  <div
-                    style="
+                  <div style="
                       position: relative;
                       width: 100%;
                       padding-bottom: 177.78%;
                       height: 0;
                       overflow: hidden;
-                    "
-                  >
-                    <img
-                      src="images/c5.jpg"
-                      alt="Watch image"
-                      style="
+                    ">
+                    <img src="images/c5.jpg" alt="Watch image" loading="lazy" style="
                         position: absolute;
                         top: 0;
                         left: 0;
                         width: 100%;
                         height: 100%;
                         object-fit: cover;
-                      "
-                    />
+                      " />
                   </div>
                 </div>
                 <!-- Button Section -->
                 <div class="new-bht-class">
                   <div class="content">
                     <div class="text-center">
-                      <a
-                        class="btn btn--primary"
-                        href="https://en-pk.svestonwatches.com/collections/sports-watches-for-men"
-                      >
+                      <a class="btn btn--primary"
+                        href="https://en-pk.svestonwatches.com/collections/sports-watches-for-men">
                         Shop Quartz
                       </a>
                     </div>
@@ -614,24 +407,17 @@
               </div>
             </div>
             <!-- Digital Watch -->
-            <div
-              class="grid__item small--one-half medium-up--one-fifth aos-init aos-animate"
-            >
+            <div class="grid__item small--one-half medium-up--one-fifth aos-init aos-animate">
               <div class="reels-main">
                 <div class="video-wrapper">
-                  <div
-                    style="
+                  <div style="
                       position: relative;
                       width: 100%;
                       padding-bottom: 177.78%;
                       height: 0;
                       overflow: hidden;
-                    "
-                  >
-                    <img
-                      src="images/c6.jpg"
-                      alt="Digital Watch"
-                      style="
+                    ">
+                    <img src="images/c6.jpg" alt="Digital Watch" loading="lazy" style="
                         position: absolute;
                         top: 0;
                         left: 0;
@@ -639,8 +425,7 @@
                         height: 100%;
                         object-fit: contain;
                         background: #fff;
-                      "
-                    />
+                      " />
                   </div>
                 </div>
 
@@ -655,24 +440,17 @@
             </div>
 
             <!-- Fashion Quartz -->
-            <div
-              class="grid__item small--one-half medium-up--one-fifth aos-init aos-animate"
-            >
+            <div class="grid__item small--one-half medium-up--one-fifth aos-init aos-animate">
               <div class="reels-main">
                 <div class="video-wrapper">
-                  <div
-                    style="
+                  <div style="
                       position: relative;
                       width: 100%;
                       padding-bottom: 177.78%;
                       height: 0;
                       overflow: hidden;
-                    "
-                  >
-                    <img
-                      src="images/c7.jpg"
-                      alt="Fashion Quartz"
-                      style="
+                    ">
+                    <img src="images/c7.jpg" alt="Fashion Quartz" loading="lazy" style="
                         position: absolute;
                         top: 0;
                         left: 0;
@@ -680,8 +458,7 @@
                         height: 100%;
                         object-fit: contain;
                         background: #fff;
-                      "
-                    />
+                      " />
                   </div>
                 </div>
 
@@ -745,17 +522,9 @@
       <div class="container py-4 py-md-5 px-4 px-md-3">
         <div class="row">
           <div class="col-lg-3 mb-3">
-            <a
-              class="d-inline-flex align-items-center mb-2 text-white text-decoration-none"
-              href="index.html"
-              aria-label="Cart Kar"
-            >
-              <img
-                src="images/navbar.svg"
-                alt="Cart Kar Logo"
-                height="32"
-                class="d-block"
-              />
+            <a class="d-inline-flex align-items-center mb-2 text-white text-decoration-none" href="index.html"
+              aria-label="Cart Kar">
+              <img src="images/navbar.svg" alt="Cart Kar Logo" height="32" class="d-block" />
             </a>
             <ul class="list-unstyled small mt-2">
               <li class="mb-2">
@@ -764,13 +533,7 @@
               </li>
               <li class="mb-2">
                 Code licensed
-                <a
-                  href="LICENSE"
-                  target="_blank"
-                  rel="license noopener"
-                  class="text-white"
-                  >MIT</a
-                >.
+                <a href="LICENSE" target="_blank" rel="license noopener" class="text-white">MIT</a>.
               </li>
             </ul>
           </div>
@@ -779,16 +542,10 @@
             <h5 class="text-white">Shop Kar</h5>
             <ul class="list-unstyled">
               <li class="mb-2">
-                <a href="index.html" class="text-decoration-none text-white-50"
-                  >Home</a
-                >
+                <a href="index.html" class="text-decoration-none text-white-50">Home</a>
               </li>
               <li class="mb-2">
-                <a
-                  href="index.html#watches"
-                  class="text-decoration-none text-white-50"
-                  >Watches</a
-                >
+                <a href="index.html#watches" class="text-decoration-none text-white-50">Watches</a>
               </li>
             </ul>
           </div>
@@ -797,11 +554,7 @@
             <h5 class="text-white">Customer Care</h5>
             <ul class="list-unstyled">
               <li class="mb-2">
-                <a
-                  href="contact.html"
-                  class="text-decoration-none text-white-50"
-                  >Contact Us</a
-                >
+                <a href="contact.html" class="text-decoration-none text-white-50">Contact Us</a>
               </li>
             </ul>
           </div>
@@ -810,9 +563,7 @@
             <h5 class="text-white">Our Story</h5>
             <ul class="list-unstyled">
               <li class="mb-2">
-                <a href="about.html" class="text-decoration-none text-white-50"
-                  >About Us</a
-                >
+                <a href="about.html" class="text-decoration-none text-white-50">About Us</a>
               </li>
             </ul>
           </div>
@@ -827,11 +578,66 @@
       </p>
     </footer>
 
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
       integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-      crossorigin="anonymous"
-    ></script>
+      crossorigin="anonymous"></script>
+
+    <script>
+
+      // Step 1 — Ask the backend for all watches
+      fetch('/api/products')
+
+        // Step 2 — Convert the response to JSON
+        .then(function (response) {
+          return response.json();
+        })
+
+        // Step 3 — Loop through each watch and create a card
+        .then(function (watches) {
+
+          // Hide the "Loading watches..." message
+          document.getElementById('loading-watches').style.display = 'none';
+
+          // Get the empty box we made in index.html
+          var container = document.getElementById('watches-container');
+
+          // Go through each watch one by one
+          watches.forEach(function (watch, index) {
+
+            // Build a card for this watch
+            var card =
+              '<div class="col">' +
+              '<div class="card h-100">' +
+              '<a href="product.html?id=' + (index + 1) + '">' +
+              '<img src="' + watch.image + '" class="card-img-top card-img" alt="' + watch.name + '" loading="lazy"/>' +
+              '</a>' +
+              '<div class="card-body text-center">' +
+              '<h5 class="card-title">' + watch.name + '</h5>' +
+              '<p class="card-text">' + watch.description + '</p>' +
+              '<div class="d-flex justify-content-between align-items-center mt-3 px-3">' +
+              '<span class="fw-bold text-dark fs-5">Rs ' + watch.price.toLocaleString() + '</span>' +
+              '<a href="product.html?id=' + (index + 1) + '" class="btn btn-dark">Buy Now</a>' +
+              '</div>' +
+              '</div>' +
+              '</div>' +
+              '</div>';
+
+            // Add this card to the page
+            container.innerHTML = container.innerHTML + card;
+
+          });
+
+        })
+
+        // Step 4 — If something goes wrong show an error
+        .catch(function (error) {
+          document.getElementById('loading-watches').innerHTML =
+            '<p class="text-danger">Could not load watches. Please try again.</p>';
+        });
+
+    </script>
+
     <script src="js/app.js"></script>
-  </body>
+</body>
+
 </html>

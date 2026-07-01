@@ -7,14 +7,13 @@ html {
   overflow: hidden;
   height: 95vh;
   background-color: #ffffff;
-  /* Centers the smaller watch image vertically and horizontally */
   display: flex !important;
   align-items: center;
   justify-content: center;
 }
 
 .carousel-img {
-  height: 65% !important; /* Decreased size from 100% to 80% to make it smaller */
+  height: 65% !important;
   width: auto !important;
   object-fit: contain;
   transition: transform 0.5s ease;
@@ -29,7 +28,7 @@ html {
 /* Keeps the text block strictly on the left side so it never touches the watch */
 .carousel-caption {
   left: 8% !important;
-  max-width: 350px; /* Forces text to break down into lines before overlapping the watch */
+  max-width: 350px;
   z-index: 2;
   text-align: left;
 }
@@ -119,7 +118,6 @@ html {
 }
 
 /* Product Page Styles */
-
 #not-found {
   display: none;
   text-align: center;
@@ -133,16 +131,16 @@ html {
 
 /* The dark see-through background behind the popup */
 .popup-overlay {
-  display: none; /* hidden by default — JS shows it */
-  position: fixed; /* stays in place even when scrolling */
+  display: none;
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.5); /* black at 50% transparency */
-  z-index: 9999; /* sits on top of everything else */
-  align-items: center; /* centers the popup box vertically */
-  justify-content: center; /* centers the popup box horizontally */
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
 }
 
 /* The white popup box itself */
@@ -163,4 +161,91 @@ html {
   font-weight: 500;
   color: #000000;
   margin-bottom: 1.5rem;
+}
+
+/* Watch hover zoom effect */
+.video-wrapper {
+  overflow: hidden;
+}
+
+.reels-main img {
+  transition: transform 0.4s ease;
+}
+
+.reels-main:hover img {
+  transform: scale(1.08);
+}
+
+/* ── Mobile Responsive ── */
+@media screen and (max-width: 767px) {
+
+  /* Hide text on mobile */
+  .carousel-caption {
+    display: none !important;
+  }
+
+  /* Fix carousel height and bg */
+  .carousel-item {
+    height: 50vh !important;
+    background-color: #ffffff !important;
+    flex-direction: column;
+  }
+
+  /* Fix watch image on mobile */
+  .carousel-img {
+    height: 100% !important;
+    width: 100% !important;
+    object-fit: contain;
+  }
+
+  /* Watch & Shop cards */
+  .grid__item {
+    min-width: 200px;
+  }
+
+  /* Product page image */
+  .product-img-wrapper img {
+    max-height: 280px;
+  }
+
+  /* Price badge */
+  .price-badge {
+    font-size: 1.5rem;
+  }
+}
+
+/* ── Tablet ── */
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+  .carousel-item {
+    height: 75vh;
+  }
+
+  .carousel-caption {
+    max-width: 280px;
+  }
+
+  .hero-title {
+    font-size: 20px;
+  }
+
+  .hero-text {
+    font-size: 13px;
+  }
+}
+
+.navbar,
+.btn,
+.hero-title,
+.hero-text,
+.carousel-caption,
+.reels-main {
+  user-select: none;
+}
+
+@media screen and (max-width: 767px) {
+  #hero-caption {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+  }
 }
